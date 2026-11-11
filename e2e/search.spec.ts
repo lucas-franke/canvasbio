@@ -342,6 +342,24 @@ test("phones: with the keyboard open, the name field and the results button stay
     expect(field.y).toBeGreaterThanOrEqual(0);
     expect(button.y + button.height).toBeLessThanOrEqual(visible);
   }).toPass();
+  // The place field (low in the panel): it moves to the top, the buttons step aside while its
+  // suggestions are open, and the list fits above the keyboard.
+  const place = dialog.getByRole("combobox", { name: "Ort" });
+  await place.focus();
+  const list = dialog.getByRole("listbox", { name: "Ort" });
+  await expect(list).toBeVisible();
+  await expect(submit(dialog)).toBeHidden();
+  await expect(async () => {
+    const field = (await place.boundingBox())!;
+    const box = (await list.boundingBox())!;
+    expect(field.y).toBeGreaterThanOrEqual(0);
+    expect(field.y).toBeLessThan(200);
+    expect(box.y + box.height).toBeLessThanOrEqual(visible);
+  }).toPass();
+  // The list closed: the buttons are back.
+  await page.keyboard.press("Escape");
+  await expect(list).toBeHidden();
+  await expect(submit(dialog)).toBeVisible();
   // Keyboard closed: the panel takes the whole height again.
   await page.evaluate(() => (window as unknown as { keyboard: (height: number) => void }).keyboard(0));
   await expect(async () => {
