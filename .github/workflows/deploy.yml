@@ -26,7 +26,7 @@ jobs:
     env:
       # The custom domain serves the site at the root.
       BASE_PATH: /
-      # Legal notice (Settings → Secrets and variables → Actions). Not in the code: the
+      # Operator on the legal pages (Settings → Secrets and variables → Actions). Not in the code: the
       # repository is public. Address lines separated by "|", the first one is the name.
       IMPRINT_ADDRESS: ${{ secrets.IMPRINT_ADDRESS }}
       IMPRINT_EMAIL: ${{ secrets.IMPRINT_EMAIL }}

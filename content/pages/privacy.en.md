@@ -17,9 +17,11 @@ This website sets no cookies, uses no analytics or tracking tools and embeds no 
 
 The map view uses the freely available geodata from Natural Earth. It is stored on our server; opening the map sends no data to map services such as Google Maps or OpenStreetMap.
 
-## Server log files
+## Hosting and server log files
 
-When you visit the website, the server stores technically necessary data in log files: IP address, date and time, requested address, amount of data transferred, browser and operating system. They are used for secure operation and troubleshooting (Art. 6(1)(f) GDPR) and are deleted after a short period.
+This website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (in Europe: GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands). When you visit the website, GitHub processes technically necessary data, in particular your IP address, and stores it for security purposes. This serves the secure and reliable operation of the website, which is our legitimate interest (Art. 6(1)(f) GDPR).
+
+Data may be transferred to the USA. GitHub is certified under the EU-US Data Privacy Framework (adequacy decision under Art. 45 GDPR). How long GitHub keeps the data and what else happens to it is described in the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Storage in your browser
 

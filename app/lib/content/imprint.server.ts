@@ -1,7 +1,7 @@
 /**
  * The real postal address and e-mail of the operator. They come from the build environment,
  * not from site.config.ts: the repository may be public, and site.config.ts is also part of
- * the browser bundle. Used by the legal notice only.
+ * the browser bundle. Fills legal notice, privacy policy and accessibility statement.
  *
  *   IMPRINT_ADDRESS="Name|c/o …|Street 1|12345 Town"   (first line: the name)
  *   IMPRINT_EMAIL="contact@example.org"

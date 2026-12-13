@@ -22,10 +22,9 @@ export interface StaticPage {
 
 type Operator = typeof siteConfig.operator;
 
-/** The legal notice names the real operator, if the build provides it (imprint.server.ts). */
-function operatorFor(page: string, locale: string): Operator {
+/** The text pages name the real operator, if the build provides it (imprint.server.ts). */
+function operatorFor(locale: string): Operator {
   const { operator } = siteConfig;
-  if (page !== "imprint") return operator;
   const real = imprintOverride();
   return {
     ...operator,
@@ -59,7 +58,7 @@ export async function loadPage(name: string, locale: string): Promise<StaticPage
     const source = await readFile(file, "utf8").catch(() => null);
     if (source === null) continue;
 
-    const operator = operatorFor(name, locale);
+    const operator = operatorFor(locale);
     const { data, body } = parseFrontmatter(fillPlaceholders(source, locale, operator));
     const meta = pageMetaSchema.parse(data);
     const html = await renderMarkdown(body, { headingOffset: 0 });

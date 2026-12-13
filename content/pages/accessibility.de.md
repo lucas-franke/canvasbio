@@ -6,10 +6,12 @@ description: Wie barrierefrei diese Website ist, welche Einschränkungen es gibt
 <!--
   Vorlage. Vor dem Livegang prüfen und anpassen:
   - Rechtsgrundlage: Bundesbehörden → BGG/BITV 2.0; Landesbehörden → jeweiliges Landesgesetz
-    (z. B. BITV NRW); private Dienstleistungen → BFSG. Abschnitt „Durchsetzungsverfahren“ entsprechend wählen.
+    (z. B. BITV NRW); private Dienstleistungen → BFSG. Stellen des Bundes und der Länder
+    ergänzen einen Abschnitt „Durchsetzungsverfahren“ mit der zuständigen Schlichtungsstelle.
   - Stand der Vereinbarkeit und „Nicht barrierefreie Inhalte“ nach dem eigenen Prüfbericht
     (docs/accessibility-audit.md) aktualisieren.
-  - Betreiber, Kontakt-E-Mail und Datum kommen aus site.config.ts (operator).
+  - Betreiber und Kontakt-E-Mail wie im Impressum (IMPRINT_ADDRESS, IMPRINT_EMAIL),
+    das Datum aus site.config.ts (operator).
 -->
 
 {{organisation}} ist bemüht, diese Website barrierefrei zugänglich zu machen. Grundlage sind die Web Content Accessibility Guidelines (WCAG) 2.2 auf Stufe AA und die europäische Norm EN 301 549.
@@ -34,9 +36,3 @@ Diese Erklärung wurde am {{statementDate}} erstellt. Sie beruht auf einer Selbs
 ## Barrieren melden: Kontakt
 
 Sind Ihnen Mängel beim barrierefreien Zugang aufgefallen? Oder brauchen Sie Inhalte in einer anderen Form? Dann schreiben Sie uns bitte: [{{contactEmail}}](mailto:{{contactEmail}}). Wir antworten in der Regel innerhalb von zwei Wochen.
-
-## Durchsetzungsverfahren
-
-<!-- Beispiel für Stellen des Bundes; für Landesbehörden die zuständige Ombuds- oder Durchsetzungsstelle eintragen. Angaben vor Veröffentlichung prüfen. -->
-
-Wenn Sie auf Ihre Meldung keine zufriedenstellende Antwort erhalten, können Sie ein Schlichtungsverfahren beantragen. Zuständig ist die Schlichtungsstelle nach § 16 des Behindertengleichstellungsgesetzes (BGG) beim Beauftragten der Bundesregierung für die Belange von Menschen mit Behinderungen. Das Verfahren ist kostenlos, und Sie brauchen keinen Rechtsbeistand. Weitere Informationen finden Sie auf [www.schlichtungsstelle-bgg.de](https://www.schlichtungsstelle-bgg.de/).
