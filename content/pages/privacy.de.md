@@ -6,8 +6,8 @@ description: Welche Daten beim Besuch dieser Website verarbeitet werden und welc
 <!--
   Vorlage, keine Rechtsberatung. Beschreibt das Template im Auslieferungszustand:
   statische Website, keine Cookies, kein Tracking, Schriften und Bilder vom eigenen Server.
-  Anpassen, sobald sich daran etwas ändert (Statistik, Einbettungen, Kontaktformular),
-  und den Hosting-Anbieter eintragen. Vor dem Livegang prüfen lassen.
+  Anpassen, sobald sich daran etwas ändert (Statistik, Einbettungen, Kontaktformular,
+  anderer Hosting-Anbieter als GitHub Pages). Vor dem Livegang prüfen lassen.
 -->
 
 ## Verantwortlich
@@ -22,9 +22,11 @@ Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Werkze
 
 Die Kartenansicht nutzt die frei verfügbaren Geodaten von Natural Earth. Sie liegen auf unserem Server; beim Öffnen der Karte werden keine Daten an Kartendienste wie Google Maps oder OpenStreetMap übertragen.
 
-## Server-Logfiles beim Hosting
+## Hosting und Server-Logfiles
 
-Beim Aufruf der Website speichert der Server technisch notwendige Daten in Logfiles: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, übertragene Datenmenge, Browser und Betriebssystem. Sie dienen dem sicheren Betrieb und der Fehlersuche (Art. 6 Abs. 1 lit. f DSGVO) und werden nach kurzer Zeit gelöscht. <!-- Hosting-Anbieter und Speicherdauer eintragen; ggf. Auftragsverarbeitungsvertrag nennen. -->
+Diese Website wird mit GitHub Pages bereitgestellt, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (in Europa: GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande). Beim Aufruf der Website verarbeitet GitHub technisch notwendige Daten, insbesondere Ihre IP-Adresse, und speichert sie zu Sicherheitszwecken. Die Verarbeitung dient dem sicheren und zuverlässigen Betrieb der Website; darin liegt unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).
+
+Dabei können Daten in die USA übertragen werden. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert (Angemessenheitsbeschluss nach Art. 45 DSGVO). Wie lange GitHub die Daten speichert und was sonst damit geschieht, steht im [GitHub Privacy Statement](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Speicherung in Ihrem Browser
 

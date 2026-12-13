@@ -5,7 +5,8 @@ description: How accessible this website is, which limitations there are, and ho
 
 <!--
   Template. Check and adapt before going live (see accessibility.de.md for notes on the legal basis).
-  Operator, contact e-mail and date come from site.config.ts (operator).
+  Operator and contact e-mail as in the legal notice (IMPRINT_ADDRESS, IMPRINT_EMAIL),
+  the date from site.config.ts (operator).
 -->
 
 {{organisation}} is committed to making this website accessible. It follows the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA and the European standard EN 301 549.
@@ -30,7 +31,3 @@ This statement was prepared on {{statementDate}}. It is based on a self-assessme
 ## Feedback and contact
 
 Have you found a barrier, or do you need content in a different format? Please write to us: [{{contactEmail}}](mailto:{{contactEmail}}). We usually reply within two weeks.
-
-## Enforcement procedure
-
-If you do not receive a satisfactory response, you can request a conciliation procedure with the conciliation body under § 16 of the German Disability Equality Act (BGG), at the Federal Government Commissioner for Matters relating to Persons with Disabilities. The procedure is free of charge and you do not need legal representation. More information (in German): [www.schlichtungsstelle-bgg.de](https://www.schlichtungsstelle-bgg.de/).
