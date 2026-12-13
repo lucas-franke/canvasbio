@@ -8,10 +8,11 @@ description: Angaben zum Anbieter dieser Website.
   § 18 Medienstaatsvertrag (MStV). Je nach Anbieter kommen Pflichtangaben hinzu:
   Vertretungsberechtigte, Register und Registernummer, zuständige Aufsichtsbehörde,
   Umsatzsteuer-Identifikationsnummer. Vor dem Livegang prüfen lassen.
-  Name, Anschrift, Telefon und E-Mail kommen aus site.config.ts (operator).
+  Name, Anschrift und E-Mail kommen beim Bauen aus IMPRINT_ADDRESS und IMPRINT_EMAIL
+  (ohne diese: Platzhalter aus site.config.ts, operator).
 -->
 
-## Anbieter
+## Angaben gemäß § 5 DDG und § 18 Abs. 1 MStV
 
 {{operatorBlock}}
 

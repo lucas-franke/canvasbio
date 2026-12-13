@@ -20,6 +20,7 @@ import { useTheme, type ThemeChoice } from "~/lib/theme/use-theme";
 import { afterViewTransition } from "~/lib/view-transition";
 import { closeButtonClass } from "~/components/ui/button";
 import { segmentedItem, segmentedTrack } from "~/components/ui/segmented";
+import { LegalLinks } from "./legal-links";
 import { NavIconButton } from "./nav";
 
 const THEME_ICONS = { system: Monitor, light: Sun, dark: Moon } as const;
@@ -172,22 +173,7 @@ export function MenuDrawer() {
             </Section>
           )}
 
-          <nav aria-label={m.nav.legal} className="border-t border-line pt-4">
-            <ul className="flex flex-wrap gap-x-6 gap-y-1">
-              {(["imprint", "privacy"] as const).map((page) => (
-                <li key={page}>
-                  <Link
-                    to={pagePath(locale, page)}
-                    onClick={() => follow(pagePath(locale, page))}
-                    aria-current={current === page ? "page" : undefined}
-                    className="inline-flex min-h-11 items-center rounded-sm text-body-sm text-text underline underline-offset-4 hover:decoration-2 aria-[current=page]:font-semibold"
-                  >
-                    {m.nav[page]}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <LegalLinks onFollow={follow} className="border-t border-line pt-4" />
         </div>
       </DrawerContent>
     </Drawer>

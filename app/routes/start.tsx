@@ -7,6 +7,7 @@ import type { Route } from "./+types/start";
 import { SearchDrawer } from "~/components/search/search-drawer";
 import { TopNav, NavPill, NavTextLink } from "~/components/shell/nav";
 import { BrandLink } from "~/components/shell/brand-link";
+import { LegalLinks } from "~/components/shell/legal-links";
 import { MenuDrawer } from "~/components/shell/menu-drawer";
 import { useNavScroll } from "~/components/shell/page-shell";
 import { Portrait } from "~/components/portrait";
@@ -54,7 +55,7 @@ export default function Start({ loaderData }: Route.ComponentProps) {
   const { scrolled, hidden } = useNavScroll(true);
 
   return (
-    <div className="relative min-h-dvh bg-page">
+    <div className="relative flex min-h-dvh flex-col bg-page">
       {/* First in the DOM, as on screen: Tab and screen readers reach it before the content (WCAG 2.4.3). */}
       <TopNav
         label={m.nav.label}
@@ -84,7 +85,7 @@ export default function Start({ loaderData }: Route.ComponentProps) {
           ~130 px once the rest arrived (layout shift 0.11 on phones). */}
       <main
         id="main"
-        className="mx-auto grid min-h-dvh w-full max-w-7xl content-start gap-6 px-4 pt-20 pb-12 sm:gap-8 sm:px-8 sm:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:grid-rows-[auto_auto_1fr] lg:content-center lg:gap-x-16 lg:gap-y-10 lg:pt-28"
+        className="mx-auto grid w-full max-w-7xl flex-1 content-start gap-6 px-4 pt-20 pb-4 sm:gap-8 sm:px-8 sm:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:grid-rows-[auto_auto_1fr] lg:content-center lg:gap-x-16 lg:gap-y-10 lg:pt-28"
       >
         {/* The title says what the site is about; the name is in the navigation (only once). */}
         <header className="flex flex-col gap-4 lg:col-start-1 lg:row-start-1">
@@ -153,6 +154,9 @@ export default function Start({ loaderData }: Route.ComponentProps) {
           {features.randomBio && <RandomStart />}
         </div>
       </main>
+      <footer className="flex justify-center px-4 pb-[env(safe-area-inset-bottom)]">
+        <LegalLinks />
+      </footer>
     </div>
   );
 }

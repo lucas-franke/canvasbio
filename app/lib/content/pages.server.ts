@@ -7,6 +7,7 @@ import { siteConfig } from "~/lib/config";
 import { localize } from "~/lib/i18n/localize";
 import { formatPartialDate } from "./format";
 import { parseFrontmatter } from "./frontmatter";
+import { imprintOverride, obfuscateEmail } from "./imprint.server";
 import { renderMarkdown } from "./markdown.server";
 
 const pageMetaSchema = z.object({ title: z.string().min(1), description: z.string().min(1) });
@@ -19,9 +20,23 @@ export interface StaticPage {
   locale: string;
 }
 
-/** Operator details from site.config.ts, so page texts stay reusable across projects. */
-function fillPlaceholders(source: string, locale: string): string {
+type Operator = typeof siteConfig.operator;
+
+/** The legal notice names the real operator, if the build provides it (imprint.server.ts). */
+function operatorFor(page: string, locale: string): Operator {
   const { operator } = siteConfig;
+  if (page !== "imprint") return operator;
+  const real = imprintOverride();
+  return {
+    ...operator,
+    organisation: real.name ? { [locale]: real.name } : operator.organisation,
+    address: real.address ?? operator.address,
+    contactEmail: real.email ?? operator.contactEmail,
+  };
+}
+
+/** Operator details from site.config.ts, so page texts stay reusable across projects. */
+function fillPlaceholders(source: string, locale: string, operator: Operator): string {
   const organisation = localize(operator.organisation, locale);
   const email = `[${operator.contactEmail}](mailto:${operator.contactEmail})`;
   // Markdown hard line breaks (two spaces) keep the address lines together.
@@ -44,9 +59,11 @@ export async function loadPage(name: string, locale: string): Promise<StaticPage
     const source = await readFile(file, "utf8").catch(() => null);
     if (source === null) continue;
 
-    const { data, body } = parseFrontmatter(fillPlaceholders(source, locale));
+    const operator = operatorFor(name, locale);
+    const { data, body } = parseFrontmatter(fillPlaceholders(source, locale, operator));
     const meta = pageMetaSchema.parse(data);
-    return { ...meta, locale: candidate, html: await renderMarkdown(body, { headingOffset: 0 }) };
+    const html = await renderMarkdown(body, { headingOffset: 0 });
+    return { ...meta, locale: candidate, html: obfuscateEmail(html, operator.contactEmail) };
   }
   throw new Response(`Page "${name}" not found`, { status: 404 });
 }

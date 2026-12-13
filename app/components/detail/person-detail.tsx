@@ -15,6 +15,7 @@ import { htmlLangFor, localize } from "~/lib/i18n/localize";
 import { tornEdgeClass } from "~/lib/canvas/torn-edge";
 import { readSeen } from "~/lib/preferences";
 import { pickRandom } from "~/lib/random";
+import { LegalLinks } from "~/components/shell/legal-links";
 import { PERSON_HEADING_ID } from "./ids";
 
 /** A related person as shown at the end of a biography (see app/lib/content/related.ts). */
@@ -422,6 +423,8 @@ export function PersonDetail({
             hrefFor={hrefFor}
           />
         )}
+        {/* The dialog covers the page and its footer: the links again at its end. */}
+        <LegalLinks className="flex justify-center print:hidden" />
       </div>
     </article>
   );

@@ -18,12 +18,16 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 export function meta({ loaderData, location }: Route.MetaArgs) {
-  return pageMeta({
+  const meta = pageMeta({
     title: loaderData.page.title,
     description: loaderData.page.description,
     locale: loaderData.locale,
     path: location.pathname,
   });
+  // The legal notice has to be reachable, not to be found: it holds a postal address.
+  return parsePath(location.pathname).page === "imprint"
+    ? [...meta, { name: "robots", content: "noindex" }]
+    : meta;
 }
 
 export default function TextPage({ loaderData }: Route.ComponentProps) {
