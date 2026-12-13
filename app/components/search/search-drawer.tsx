@@ -123,7 +123,7 @@ export function SearchDrawer() {
             <X aria-hidden="true" className="size-5" />
           </DrawerClose>
         </div>
-        <SearchPanelBody />
+        <SearchPanelBody keyboardOpen={keyboardFit !== undefined} />
       </DrawerContent>
     </Drawer>
   );
@@ -172,7 +172,7 @@ function useResultCount(search: SearchState | null): number | null {
   );
 }
 
-function SearchPanelBody() {
+function SearchPanelBody({ keyboardOpen }: { keyboardOpen: boolean }) {
   const locale = useLocale();
   const m = useMessages();
   const { index, failed, retry } = usePeopleIndex(locale);
@@ -184,10 +184,74 @@ function SearchPanelBody() {
       </p>
     );
   }
-  return <SearchForm index={index} />;
+  return <SearchForm index={index} keyboardOpen={keyboardOpen} />;
 }
 
-function SearchForm({ index }: { index: PeopleIndex }) {
+/**
+ * Space kept above a field brought to the top of the panel: the gap to its label, so the line
+ * above (label or hint) is out of view entirely instead of cut in half.
+ */
+const FIELD_TOP = 8;
+
+/**
+ * Phones: a field that gets focus moves to the top of the panel's scroll area, so its
+ * suggestions have all the room below it. Again once the keyboard has opened (the panel has
+ * shrunk by then). The browser's own "scroll into view" only makes the field itself visible,
+ * which left the place suggestions behind the buttons.
+ */
+function useFieldToTop(scroller: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const box = scroller.current;
+    if (!box) return;
+    const onFocusIn = (event: FocusEvent) => {
+      const field = event.target;
+      if (!(field instanceof HTMLInputElement) || !window.matchMedia("(pointer: coarse)").matches) return;
+      // A jump, not a smooth scroll: the browser scrolls the focused field into view itself
+      // right after focus (Safari) and would stop an animation half-way; the keyboard moves
+      // everything at this moment anyway.
+      const toTop = () => {
+        if (document.activeElement !== field) return;
+        const top = field.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+        box.scrollTo({ top: top - FIELD_TOP });
+      };
+      // After this render (the suggestions open on focus and make room to scroll), and after
+      // the browser's own scrolling …
+      requestAnimationFrame(toTop);
+      setTimeout(toTop, 150);
+      setTimeout(toTop, 400);
+      // … and again while the keyboard opens and the panel shrinks.
+      const viewport = window.visualViewport;
+      if (!viewport) return;
+      const again = () => requestAnimationFrame(toTop);
+      viewport.addEventListener("resize", again);
+      setTimeout(() => viewport.removeEventListener("resize", again), 1000);
+    };
+    box.addEventListener("focusin", onFocusIn);
+    return () => box.removeEventListener("focusin", onFocusIn);
+  }, [scroller]);
+}
+
+/**
+ * The room below a field at the top of the scroll area, as `--field-room` for the suggestion
+ * lists: the area's height minus padding, field and gap.
+ */
+function useFieldRoom(scroller: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const box = scroller.current;
+    if (!box) return;
+    const measure = () =>
+      box.style.setProperty("--field-room", `${Math.max(96, box.clientHeight - FIELD_TOP - 44 - 8 - 16)}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [scroller]);
+}
+
+function SearchForm({ index, keyboardOpen }: { index: PeopleIndex; keyboardOpen: boolean }) {
+  const scroller = useRef<HTMLDivElement>(null);
+  useFieldToTop(scroller);
+  useFieldRoom(scroller);
   const m = useMessages();
   const locale = useLocale();
   const navigate = useNavigate();
@@ -264,10 +328,13 @@ function SearchForm({ index }: { index: PeopleIndex }) {
       ref={form}
       onSubmit={onSubmit}
       role="search"
-      className="flex min-h-0 flex-1 flex-col"
+      className="group/search flex min-h-0 flex-1 flex-col"
       aria-label={m.search.title}
     >
-      <div className="flex min-h-0 scroll-pt-6 scroll-pb-4 flex-col gap-6 overflow-y-auto overscroll-contain px-6 pt-6 pb-4">
+      <div
+        ref={scroller}
+        className="flex min-h-0 scroll-pt-6 scroll-pb-4 flex-col gap-6 overflow-y-auto overscroll-contain px-6 pt-6 pb-4"
+      >
         <div className="flex flex-col gap-2">
           <label htmlFor="search-name" className="text-label font-medium text-emphasis">
             {m.search.name}
@@ -327,7 +394,19 @@ function SearchForm({ index }: { index: PeopleIndex }) {
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-line px-6 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      {/* With the keyboard open the bar is slimmer (its bottom padding is for the home
+          indicator, which the keyboard covers anyway), and while a list of suggestions is
+          open it steps aside: picking a place needs the room, not the buttons. It is back
+          once the list closes (a place chosen, Escape, the field left). */}
+      <div
+        data-search-actions=""
+        className={cn(
+          "flex flex-wrap items-center gap-3 border-t border-line px-6",
+          keyboardOpen
+            ? "py-2 group-has-[[role=combobox][aria-expanded=true]]/search:hidden"
+            : "pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]",
+        )}
+      >
         <Button type="submit" className="grow">
           {isSearchActive(draft) ? m.search.show(count) : m.search.showAll(count)}
         </Button>
@@ -518,7 +597,6 @@ function AutocompleteFacet({
   const locale = useLocale();
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
-  const root = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
 
@@ -641,7 +719,7 @@ function AutocompleteFacet({
   );
 
   return (
-    <div ref={root} className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2">
       <label htmlFor={`${id}-input`} className="text-label font-medium text-emphasis">
         {localize(facet.label, locale)}
       </label>
@@ -675,12 +753,8 @@ function AutocompleteFacet({
           onKeyDown={onKeyDown}
           // Opens the suggestions right away (grouped by continent when nothing is typed).
           onClick={() => setOpen(true)}
-          // The on-screen keyboard shrinks the sheet; keep label, field and suggestions in view
-          // instead of letting the browser scroll just the field (which hides the label).
-          onFocus={() => {
-            setOpen(true);
-            setTimeout(() => root.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 300);
-          }}
+          // Bringing the field and its suggestions into view is the panel's job (SearchForm).
+          onFocus={() => setOpen(true)}
           onBlur={() => setOpen(false)}
           className={cn(fieldClass, "pr-12 pl-12")}
         />
@@ -703,7 +777,10 @@ function AutocompleteFacet({
         role="listbox"
         aria-label={localize(facet.label, locale)}
         hidden={!expanded}
-        className="flex max-h-80 flex-col overflow-y-auto overscroll-contain rounded-xl border-2 border-control bg-surface p-1"
+        // At most what the panel shows below the field once it is at the top (--field-room,
+        // set by SearchForm): with the keyboard open the list scrolls in itself instead of
+        // running behind the buttons.
+        className="flex max-h-[min(20rem,var(--field-room,20rem))] flex-col overflow-y-auto overscroll-contain rounded-xl border-2 border-control bg-surface p-1"
       >
         {grouped
           ? groups.map((g) => {

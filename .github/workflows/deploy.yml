@@ -26,7 +26,14 @@ jobs:
     env:
       # The custom domain serves the site at the root.
       BASE_PATH: /
+      # Legal notice (Settings → Secrets and variables → Actions). Not in the code: the
+      # repository is public. Address lines separated by "|", the first one is the name.
+      IMPRINT_ADDRESS: ${{ secrets.IMPRINT_ADDRESS }}
+      IMPRINT_EMAIL: ${{ secrets.IMPRINT_EMAIL }}
     steps:
+      # Without them the site would go online with the placeholder address.
+      - name: Check legal notice secrets
+        run: test -n "$IMPRINT_ADDRESS" && test -n "$IMPRINT_EMAIL"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:

@@ -94,6 +94,8 @@ Text pages live in `content/pages/<page>.<locale>.md`:
 
 Placeholders are filled from `operator`: `{{organisation}}`, `{{operatorBlock}}` (name, address, phone, email), `{{contactEmail}}` and `{{statementDate}}`. The legal notice and privacy policy are templates, not legal advice; notes are included as comments in the files.
 
+The legal notice takes name, address and e-mail from the build environment, so they stay out of the repository and the browser bundle: `IMPRINT_ADDRESS` (lines separated by `|`, the first one is the name) and `IMPRINT_EMAIL`. On GitHub Pages add both under Settings → Secrets and variables → Actions → Secrets; the deployment fails without them. Without them a local build shows the values from `operator`.
+
 ### 4. Accessibility
 
 1. Run `npm run validate` and `npm run e2e`; both must pass.

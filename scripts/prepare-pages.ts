@@ -44,10 +44,16 @@ await writeFile(path.join(OUT, ".nojekyll"), "");
 // Needs the public address; the style guide is for the team, not for search results.
 if (siteConfig.siteUrl) {
   const pages: string[] = [];
+  // The legal notice is marked noindex, so it isn't listed either.
+  const noindex = new Set(
+    siteConfig.locales.map(
+      ({ code, prefix }) => `/${[prefix, siteConfig.paths.imprint[code]].filter(Boolean).join("/")}/`,
+    ),
+  );
   const walk = async (dir: string, url: string) => {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
       if (!entry.isDirectory()) {
-        if (entry.name === "index.html") pages.push(url);
+        if (entry.name === "index.html" && !noindex.has(url)) pages.push(url);
         continue;
       }
       if (url === "/" && ["assets", "data", "icons", "map", "portraits", "styleguide"].includes(entry.name))

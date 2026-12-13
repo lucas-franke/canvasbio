@@ -5,7 +5,7 @@ description: Information about the provider of this website.
 
 <!-- Template, not legal advice. See imprint.de.md for the required details. -->
 
-## Provider
+## Information pursuant to § 5 DDG and § 18 (1) MStV
 
 {{operatorBlock}}
 

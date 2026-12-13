@@ -8,6 +8,7 @@ import { pagePath } from "~/lib/i18n/locale";
 import { SearchDrawer } from "~/components/search/search-drawer";
 import { BrandLink } from "./brand-link";
 import { MenuDrawer } from "./menu-drawer";
+import { LegalLinks } from "./legal-links";
 import { TopNav, NavIconLink, NavPill } from "./nav";
 
 /**
@@ -142,6 +143,12 @@ export function PageShell({
         <main id="main" className={fullBleed ? "absolute inset-0" : "flex-1 px-4 pt-4 pb-24 sm:px-8 sm:pt-8"}>
           {children}
         </main>
+        {/* The mosaic and the map fill the screen: there the menu has the links. */}
+        {!fullBleed && (
+          <footer className="flex justify-center px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] print:hidden">
+            <LegalLinks />
+          </footer>
+        )}
       </div>
     </div>
   );
